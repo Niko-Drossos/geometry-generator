@@ -1,13 +1,8 @@
 import type { RefObject } from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { getSkipDisplayColor } from '../constants';
 import type { SkipConfig } from '../types';
 import { getPolygonVertices, getSkipEdges } from '../utils/geometry';
-
-const DEFAULT_SKIP_COLORS = ['#e11d48', '#2563eb', '#16a34a', '#ca8a04', '#9333ea'];
-
-function getSkipColor(index: number, config: SkipConfig): string {
-  return config.color ?? DEFAULT_SKIP_COLORS[index % DEFAULT_SKIP_COLORS.length];
-}
 
 interface GeometryCanvasProps {
   sides: number;
@@ -73,7 +68,7 @@ export function GeometryCanvas({
       const effectiveSkip = ((config.value % sides) + sides) % sides;
       if (effectiveSkip === 0) return;
 
-      ctx.strokeStyle = getSkipColor(skipIndex, config);
+      ctx.strokeStyle = getSkipDisplayColor(skipIndex, config);
       ctx.lineWidth = 2;
       ctx.beginPath();
 

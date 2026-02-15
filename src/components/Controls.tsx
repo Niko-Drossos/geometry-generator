@@ -1,3 +1,4 @@
+import { DEFAULT_SKIP_COLORS, getSkipDisplayColor } from '../constants';
 import type { SkipConfig } from '../types';
 
 const SIDES_MIN = 3;
@@ -29,7 +30,9 @@ export function Controls({
   const maxSkip = Math.max(1, sides - 1);
 
   const addSkip = () => {
-    onSkipsChange([...skips, { value: Math.min(2, maxSkip) }]);
+    const nextIndex = skips.length;
+    const color = DEFAULT_SKIP_COLORS[nextIndex % DEFAULT_SKIP_COLORS.length];
+    onSkipsChange([...skips, { value: Math.min(2, maxSkip), color }]);
   };
 
   const updateSkip = (index: number, updates: Partial<SkipConfig>) => {
@@ -92,7 +95,7 @@ export function Controls({
                 <div className="controls-skip-actions">
                   <input
                     type="color"
-                    value={skip.color ?? '#e11d48'}
+                    value={getSkipDisplayColor(index, skip)}
                     onChange={(e) => updateSkip(index, { color: e.target.value })}
                     aria-label={`Skip ${index + 1} color`}
                     className="controls-color"
