@@ -1,0 +1,166 @@
+.app {
+  display: flex;
+  flex-direction: row;
+  min-height: 100vh;
+  min-width: 320px;
+}
+
+.controls {
+  width: 280px;
+  flex-shrink: 0;
+  padding: 1rem 1.25rem;
+  background: var(--controls-bg, rgba(0, 0, 0, 0.2));
+  border-right: 1px solid var(--controls-border, rgba(255, 255, 255, 0.1));
+  overflow-y: auto;
+}
+
+.controls-section {
+  margin-bottom: 1.5rem;
+}
+
+.controls-section:last-child {
+  margin-bottom: 0;
+}
+
+.controls-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.controls-heading {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.controls-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.controls-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.controls-slider-row input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  height: 6px;
+  accent-color: #646cff;
+}
+
+.controls-value {
+  font-variant-numeric: tabular-nums;
+  min-width: 2ch;
+  font-size: 0.875rem;
+}
+
+.controls-add {
+  padding: 0.35rem 0.6rem;
+  font-size: 0.8rem;
+}
+
+.controls-empty {
+  font-size: 0.875rem;
+  color: var(--muted, rgba(255, 255, 255, 0.6));
+  margin: 0;
+}
+
+.controls-skip-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.controls-skip-item {
+  padding: 0.6rem;
+  border-radius: 8px;
+  background: var(--skip-item-bg, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--skip-item-border, rgba(255, 255, 255, 0.08));
+}
+
+.controls-skip-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.controls-color {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  background: transparent;
+}
+
+.controls-remove {
+  padding: 0.25rem 0.5rem;
+  font-size: 0.75rem;
+  margin-left: auto;
+}
+
+.controls-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+}
+
+.controls-checkbox input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #646cff;
+}
+
+.controls-export-bg-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.controls-export-bg-row .controls-label {
+  margin-bottom: 0;
+}
+
+.controls-export {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  font-size: 0.9rem;
+}
+
+.canvas-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  min-width: 0;
+}
+
+@media (max-width: 640px) {
+  .app {
+    flex-direction: column;
+  }
+
+  .controls {
+    width: 100%;
+    border-right: none;
+    border-bottom: 1px solid var(--controls-border, rgba(255, 255, 255, 0.1));
+  }
+}
